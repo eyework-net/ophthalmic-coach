@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ophthalmic English Coach</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+      --accent:#2563eb; --accent2:#0f766e; --warn:#b45309; --danger:#b91c1c;
+      --soft:#eff6ff; --green:#ecfdf5; --amber:#fffbeb;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+    header{background:linear-gradient(135deg,#1e3a8a,#0f766e);color:#fff;padding:28px 18px}
+    header .wrap{max-width:1180px;margin:0 auto}
+    h1{margin:0;font-size:28px;letter-spacing:.02em}
+    header p{margin:6px 0 0;color:#dbeafe}
+    main{max-width:1180px;margin:22px auto;padding:0 16px 60px}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.06);margin-bottom:18px}
+    .card h2{font-size:18px;margin:0 0 12px;border-left:5px solid var(--accent);padding-left:10px}
+    .card h3{font-size:15px;margin:18px 0 8px;color:#374151}
+    label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px;color:#374151}
+    input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:10px 11px;font-size:15px;background:#fff;color:var(--ink)}
+    textarea{min-height:82px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    @media(max-width:700px){.row,.row3{grid-template-columns:1fr}}
+    button{border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;margin:8px 6px 0 0}
+    button.secondary{background:#374151} button.ghost{background:#eef2ff;color:#1e3a8a} button.green{background:var(--accent2)} button.warn{background:var(--warn)} button.danger{background:var(--danger)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+    @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+    .stat .num{font-size:25px;font-weight:800;color:#1e3a8a}.stat .cap{font-size:12px;color:var(--muted)}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700;margin:2px}
+    .item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+    .item .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+    .jp{font-weight:700}.en{color:#065f46;margin-top:4px}.note{color:#4b5563;font-size:14px;margin-top:4px}
+    .hidden-answer{filter:blur(5px);user-select:none}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.small{font-size:12px;color:var(--muted)}
+    .notice{background:var(--soft);border:1px solid #bfdbfe;border-radius:12px;padding:12px;color:#1e3a8a;margin:10px 0}.amber{background:var(--amber);border-color:#fde68a;color:#92400e}.greenbox{background:var(--green);border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:12px;margin:10px 0}
+    .list{max-height:520px;overflow:auto;padding-right:4px}.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:1px 5px}
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}.inline{display:inline;width:auto}.dangerText{color:var(--danger);font-weight:700}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><h1>Ophthalmic English Coach</h1><p>眼科研究英語を「作る・保存する・思い出す」ための100日トレーナー</p></div></header>
+<main>
+  <div class="stats">
+    <div class="stat"><div class="num" id="statDays">0</div><div class="cap">学習Days</div></div>
+    <div class="stat"><div class="num" id="statPhrases">0</div><div class="cap">保存フレーズ</div></div>
+    <div class="stat"><div class="num" id="statStreak">0</div><div class="cap">連続学習</div></div>
+    <div class="stat"><div class="num" id="statDebt">0</div><div class="cap">英語負債</div></div>
+  </div>
+
+  <div class="grid">
+    <section>
+      <div class="card">
+        <h2>今日の記録</h2>
+        <div class="row3">
+          <div><label>Day</label><input id="day" type="number" min="1" value="1"></div>
+          <div><label>カテゴリー</label><select id="category">
+            <option>Self-introduction</option><option>Research Purpose</option><option>Methods</option><option>Results</option><option>Discussion</option><option>Statistics</option><option>Conversation</option><option>IOL</option><option>Photic phenomena</option><option>Other</option>
+          </select></div>
+          <div><label>習熟度</label><select id="mastery"><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></div>
+        </div>
+        <label>日本語</label><textarea id="jp" placeholder="例：私は白内障手術後の視機能を研究しています。"></textarea>
+        <label>自分で作った英文</label><textarea id="mine" placeholder="例：I research visual function after cataract surgery."></textarea>
+        <label>修正版・Key phrase</label><textarea id="en" placeholder="例：My research focuses on visual function after cataract surgery."></textarea>
+        <label>メモ・使いどころ</label><textarea id="memo" placeholder="例：自己紹介で最初に使う。research focuses on は研究テーマの説明に便利。"></textarea>
+        <div class="toolbar">
+          <button onclick="saveEntry()">保存</button>
+          <button class="ghost" onclick="loadDay1Sample()">Day1サンプルを入れる</button>
+          <button class="secondary" onclick="clearForm()">入力欄クリア</button>
+        </div>
+        <div class="notice">運用ルール：チャットで添削されたら、<span class="kbd">修正版・Key phrase</span>だけここに保存。時系列ノートではなく、検索できる辞書にします。</div>
+      </div>
+
+      <div class="card">
+        <h2>思い出す練習</h2>
+        <div class="row">
+          <div><label>出題カテゴリー</label><select id="quizCat"><option value="all">All</option></select></div>
+          <div><label>出題方式</label><select id="quizMode"><option value="weak">苦手優先</option><option value="random">ランダム</option><option value="latest">最近追加</option></select></div>
+        </div>
+        <button class="green" onclick="makeQuiz()">1問出題</button>
+        <div id="quizBox" class="greenbox">保存したフレーズから出題します。</div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>検索・一覧</h2>
+        <input id="search" placeholder="halo / visual function / 有意差 など" oninput="renderList()">
+        <div class="toolbar">
+          <button class="ghost" onclick="exportJSON()">JSONを書き出し</button>
+          <label class="pill" for="importFile" style="cursor:pointer">JSONを読み込み</label><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importJSON(event)">
+          <button class="warn" onclick="markTodayDone()">今日やった</button>
+        </div>
+        <p class="small">データはこのブラウザのlocalStorageに保存されます。端末変更前やGitHub更新前にはJSONを書き出してください。</p>
+        <div id="list" class="list"></div>
+      </div>
+    </aside>
+  </div>
+  <footer>Ophthalmic English Coach / static HTML + localStorage</footer>
+</main>
+<script>
+const KEY='ophthalmicEnglishCoach.v1';
+let db = load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[],logs:[],debt:0}}catch(e){return{entries:[],logs:[],debt:0}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db)); renderAll();}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){return new Date().toISOString().slice(0,10)}
+function stars(n){return '★★★★★☆☆☆☆☆'.slice(5-n,10-n)}
+function categories(){return [...new Set(['Self-introduction','Research Purpose','Methods','Results','Discussion','Statistics','Conversation','IOL','Photic phenomena','Other',...db.entries.map(e=>e.category)])]}
+function saveEntry(){
+  const e={id:uid(),date:today(),day:Number(day.value||1),category:category.value,jp:jp.value.trim(),mine:mine.value.trim(),en:en.value.trim(),memo:memo.value.trim(),mastery:Number(mastery.value),reviewCount:0,lastReviewed:null};
+  if(!e.jp && !e.en){alert('日本語または修正版・Key phraseを入力してください。');return}
+  db.entries.unshift(e); persist(); clearForm();
+}
+function clearForm(){jp.value='';mine.value='';en.value='';memo.value='';mastery.value='1'}
+function loadDay1Sample(){
+  day.value=1; category.value='Self-introduction'; mastery.value='2';
+  jp.value='私は白内障手術後の視機能を研究しています。';
+  mine.value='I research visual function after cataract surgery.';
+  en.value='My research focuses on visual function after cataract surgery.';
+  memo.value='自己紹介の冒頭で使う。My research focuses on ... は研究テーマを自然に説明できる基本形。';
+}
+function renderStats(){
+  statDays.textContent=new Set(db.entries.map(e=>e.day)).size;
+  statPhrases.textContent=db.entries.length;
+  statDebt.textContent=db.debt||0;
+  const dates=[...new Set(db.logs.map(l=>l.date))].sort();
+  let streak=0; let d=new Date();
+  for(;;){let s=d.toISOString().slice(0,10); if(dates.includes(s)){streak++; d.setDate(d.getDate()-1)} else break}
+  statStreak.textContent=streak;
+}
+function renderCats(){
+  const cur=quizCat.value||'all'; quizCat.innerHTML='<option value="all">All</option>'+categories().map(c=>`<option>${c}</option>`).join(''); quizCat.value=cur;
+}
+function renderList(){
+  const q=(search.value||'').toLowerCase();
+  const arr=db.entries.filter(e=>[e.category,e.jp,e.mine,e.en,e.memo].join(' ').toLowerCase().includes(q));
+  list.innerHTML=arr.map(e=>`<div class="item"><div class="meta"><span>Day ${e.day}</span><span>${e.date}</span><span class="pill">${e.category}</span><span>${stars(e.mastery)}</span></div><div class="jp">${esc(e.jp)}</div>${e.mine?`<div class="note">自作：${esc(e.mine)}</div>`:''}<div class="en">${esc(e.en)}</div>${e.memo?`<div class="note">${esc(e.memo)}</div>`:''}<div class="toolbar"><button class="ghost" onclick="reviewed('${e.id}',1)">覚えた</button><button class="secondary" onclick="reviewed('${e.id}',-1)">まだ</button><button class="danger" onclick="delEntry('${e.id}')">削除</button></div></div>`).join('') || '<p class="small">該当する記録はありません。</p>';
+}
+function esc(s){return (s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function reviewed(id,delta){const e=db.entries.find(x=>x.id===id); if(!e)return; e.mastery=Math.max(1,Math.min(5,e.mastery+delta)); e.reviewCount=(e.reviewCount||0)+1; e.lastReviewed=today(); persist();}
+function delEntry(id){if(confirm('削除しますか？')){db.entries=db.entries.filter(e=>e.id!==id); persist();}}
+function makeQuiz(){
+  let arr=[...db.entries]; if(quizCat.value!=='all') arr=arr.filter(e=>e.category===quizCat.value); if(!arr.length){quizBox.innerHTML='出題できるフレーズがありません。';return}
+  if(quizMode.value==='weak') arr.sort((a,b)=>(a.mastery-b.mastery)||((a.reviewCount||0)-(b.reviewCount||0)));
+  if(quizMode.value==='latest') arr.sort((a,b)=>b.id.localeCompare(a.id));
+  if(quizMode.value==='random') arr.sort(()=>Math.random()-.5);
+  const e=arr[0];
+  quizBox.innerHTML=`<div class="meta"><span>Day ${e.day}</span><span class="pill">${e.category}</span><span>${stars(e.mastery)}</span></div><div class="jp">${esc(e.jp||'この英語表現を思い出してください。')}</div><label>自分で英作文</label><textarea id="quizAnswer" placeholder="ここに英語を書く"></textarea><button onclick="showAnswer('${e.id}')">答えを見る</button><div id="answerArea"></div>`;
+}
+function showAnswer(id){const e=db.entries.find(x=>x.id===id); answerArea.innerHTML=`<div class="en"><b>Answer:</b> ${esc(e.en)}</div>${e.memo?`<div class="note">${esc(e.memo)}</div>`:''}<button class="ghost" onclick="reviewed('${id}',1)">覚えた</button><button class="secondary" onclick="reviewed('${id}',-1)">まだ</button>`;}
+function markTodayDone(){ if(!db.logs.find(l=>l.date===today())) db.logs.push({date:today()}); persist(); alert('今日の学習を記録しました。');}
+function exportJSON(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ophthalmic-english-coach-data.json'; a.click(); URL.revokeObjectURL(a.href);}
+function importJSON(ev){const f=ev.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{try{const data=JSON.parse(r.result); if(!data.entries)throw new Error(); db=data; persist(); alert('読み込みました。')}catch(e){alert('JSON形式が正しくありません。')}}; r.readAsText(f);}
+function renderAll(){renderStats(); renderCats(); renderList();}
+renderAll();
+</script>
+</body>
+</html>
